@@ -30,12 +30,15 @@
     var NS = 'http://www.w3.org/2000/svg';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var stages = [
-      { t: 'Intake', b: 'Understand the problem, who experiences it, and how they handle it today.', g: 'Is the need real and specific?', p: 'Clinical insight from Lakeland Regional Health.' },
-      { t: 'Design', b: 'Define what a better solution must do, then build a prototype that can be tested.', g: 'Can we build something testable?', p: 'Engineering and test: NI, Laritech, and the Catapult makerspace.' },
-      { t: 'Validate', b: 'Gather feedback and evidence to see whether the design addresses the need and fits the setting.', g: 'Does the evidence support it?', p: 'Clinical input and validation from Lakeland Regional Health.' },
-      { t: 'Refine', b: 'Improve the design and work through usability, manufacturing, regulatory, and commercial questions.', g: 'Is there a viable path to market?', p: 'Suppliers and manufacturing: Arrow Electronics and Laritech.' },
-      { t: 'Launch', b: 'Pursue the right path to market: a new venture, licensing, or an industry partner.', g: 'Outcome: the device leaves the studio.', p: 'Capital and commercialization partners.' }
+      { t: 'Discover', b: 'Work with healthcare professionals to uncover unmet needs, recurring inefficiencies and chances to improve patient care.', g: 'Is the need real and specific?', p: 'Clinical insight from Lakeland Regional Health.' },
+      { t: 'Evaluate', b: 'Assess clinical significance, market demand, alternatives, intellectual property, regulatory questions and feasibility.', g: 'Is it worth pursuing?', p: 'Catapult business expertise, with clinical input from Lakeland Regional Health.' },
+      { t: 'Design', b: 'Turn validated needs into product concepts, technical designs and working prototypes.', g: 'Can we build something testable?', p: 'Engineering and applied research: Central Florida universities, NI, Laritech and the Catapult makerspace.' },
+      { t: 'Validate', b: 'Test, gather clinical input and user feedback, and evaluate performance to build the evidence for the next step.', g: 'Does the evidence support it?', p: 'Clinical input and validation from Lakeland Regional Health.' },
+      { t: 'Refine', b: 'Work through design refinement, quality management, regulatory requirements, manufacturing preparation and commercial planning.', g: 'Is there a viable path to market?', p: 'Suppliers and manufacturing: Arrow Electronics and Laritech.' },
+      { t: 'Commercialize', b: 'Choose the right path for each device: licensing, product sales, a new venture or co-development with an industry partner.', g: 'Outcome: the device leaves the studio.', p: 'Device companies, investors and commercialization partners.' }
     ];
+    var total = document.getElementById('stage-total');
+    if (total) total.textContent = (stages.length < 10 ? '0' : '') + stages.length;
     var monitor = document.getElementById('monitor');
     var svg = monitor.querySelector('svg'), labels = monitor.querySelector('.monitor-labels');
     function mk(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
@@ -47,7 +50,7 @@
     // One P-QRS-T complex per stage, then a steady line to Patients
     var base = 200, pts = [[0, base]], peaks = [];
     stages.forEach(function (s, i) {
-      var x = 60 + i * 172;
+      var x = 40 + i * Math.floor(880 / stages.length);
       pts.push([x, base], [x + 12, base - 12], [x + 24, base], [x + 40, base], [x + 47, base + 18], [x + 58, 40], [x + 69, base + 46], [x + 80, base], [x + 100, base - 20], [x + 122, base]);
       peaks.push([x + 58, 40]);
     });
